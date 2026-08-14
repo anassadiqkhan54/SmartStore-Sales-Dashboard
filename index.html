@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartStore | Sales Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">S</div>
+
+            <div>
+                <h2>SmartStore</h2>
+                <span>Sales Manager</span>
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="#dashboard"
+               class="active"
+               onclick="showSection('dashboard', this)">
+                <span>📊</span>
+                Dashboard
+            </a>
+
+            <a href="#products"
+               onclick="showSection('products', this)">
+                <span>📦</span>
+                Products
+            </a>
+
+            <a href="#sales"
+               onclick="showSection('sales', this)">
+                <span>💰</span>
+                Sales
+            </a>
+
+            <a href="#analytics"
+               onclick="showSection('analytics', this)">
+                <span>📈</span>
+                Analytics
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="developer">
+
+                <div class="avatar">
+                    AK
+                </div>
+
+                <div>
+                    <strong>Anas Khan</strong>
+                    <small>Web Developer</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="welcome">
+                    Welcome back 
+                </p>
+
+                <h1 id="shopTitle">
+                    My Shop
+                </h1>
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <button
+                    class="icon-btn"
+                    onclick="toggleTheme()"
+                    id="themeBtn">
+                    🌙
+                </button>
+
+                <button
+                    class="shop-btn"
+                    onclick="openShopModal()">
+                    ⚙ Shop Settings
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- DASHBOARD -->
+
+        <div id="dashboard">
+
+
+            <!-- HERO -->
+
+            <section class="hero">
+
+                <div>
+
+                    <span class="hero-label">
+                        SALES OVERVIEW
+                    </span>
+
+                    <h2>
+                        Manage your business
+                        <br>
+                        <span>smarter & faster.</span>
+                    </h2>
+
+                    <p>
+                        Track products, sales and performance
+                        from one simple dashboard.
+                    </p>
+
+                </div>
+
+
+                <div class="hero-icon">
+                    🛍️
+                </div>
+
+            </section>
+
+
+
+            <!-- ADD PRODUCT + QUICK SUMMARY -->
+
+            <section class="content-grid">
+
+
+                <!-- ADD PRODUCT -->
+
+                <div class="panel add-panel">
+
+                    <div class="panel-title">
+
+                        <div>
+
+                            <h2>
+                                Add New Product
+                            </h2>
+
+                            <p>
+                                Create a new product entry
+                            </p>
+
+                        </div>
+
+                        <span class="plus">
+                            ＋
+                        </span>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Product Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="productName"
+                            placeholder="e.g. Premium Shirt">
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label>
+                                Price
+                            </label>
+
+                            <input
+                                type="number"
+                                id="productPrice"
+                                placeholder="0">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Quantity
+                            </label>
+
+                            <input
+                                type="number"
+                                id="productQuantity"
+                                placeholder="0">
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="primary-btn"
+                        onclick="addProduct()">
+
+                        ＋ Add Product
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- QUICK SUMMARY -->
+
+                <div class="panel quick-panel">
+
+                    <div class="panel-title">
+
+                        <div>
+
+                            <h2>
+                                Quick Summary
+                            </h2>
+
+                            <p>
+                                Today's dashboard
+                            </p>
+
+                        </div>
+
+                        <span>
+                            ⚡
+                        </span>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <div class="summary-icon">
+                            💎
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Highest Sale
+                            </span>
+
+                            <strong id="highest2">
+                                Rs. 0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <div class="summary-icon">
+                            📉
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Lowest Sale
+                            </span>
+
+                            <strong id="lowest">
+                                Rs. 0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <div class="summary-icon">
+                            🧮
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Total Units
+                            </span>
+
+                            <strong id="totalUnits">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <div class="summary-icon">
+                            📦
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Inventory Items
+                            </span>
+
+                            <strong id="inventoryItems">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- STATS -->
+
+            <section class="stats" id="sales">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>
+                            Products
+                        </span>
+
+                        <div class="stat-icon purple">
+                            📦
+                        </div>
+
+                    </div>
+
+                    <h2 id="totalProducts">
+                        0
+                    </h2>
+
+                    <p>
+                        Total products
+                    </p>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>
+                            Total Revenue
+                        </span>
+
+                        <div class="stat-icon green">
+                            💰
+                        </div>
+
+                    </div>
+
+                    <h2 id="totalSale">
+                        Rs. 0
+                    </h2>
+
+                    <p>
+                        Overall sales
+                    </p>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>
+                            Average Sale
+                        </span>
+
+                        <div class="stat-icon blue">
+                            📊
+                        </div>
+
+                    </div>
+
+                    <h2 id="average">
+                        Rs. 0
+                    </h2>
+
+                    <p>
+                        Per product
+                    </p>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>
+                            Top Sale
+                        </span>
+
+                        <div class="stat-icon orange">
+                            🏆
+                        </div>
+
+                    </div>
+
+                    <h2 id="highest">
+                        Rs. 0
+                    </h2>
+
+                    <p>
+                        Highest product
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+
+        <!-- PRODUCTS -->
+
+        <section
+            class="panel products-panel"
+            id="products">
+
+            <div class="products-header">
+
+                <div>
+
+                    <h2>
+                        Product Inventory
+                    </h2>
+
+                    <p>
+                        Manage your products and sales
+                    </p>
+
+                </div>
+
+
+                <div class="product-actions">
+
+                    <div class="search">
+
+                        <span>
+                            🔍
+                        </span>
+
+                        <input
+                            type="text"
+                            id="search"
+                            placeholder="Search product..."
+                            oninput="searchProduct()">
+
+                    </div>
+
+
+                    <button
+                        class="clear-btn"
+                        onclick="clearAllProducts()">
+
+                        Clear All
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>PRODUCT</th>
+
+                            <th>PRICE</th>
+
+                            <th>QTY</th>
+
+                            <th>TOTAL</th>
+
+                            <th>ACTION</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="productTable">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- RECENT SALES -->
+
+        <section class="panel recent-sales" id="recentSales">
+
+            <div class="products-header">
+
+                <div>
+
+                    <h2>
+                        Recent Sales
+                    </h2>
+
+                    <p>
+                        Latest products added to your sales record
+                    </p>
+
+                </div>
+
+                <div class="recent-icon">
+                    🧾
+                </div>
+
+            </div>
+
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>PRODUCT</th>
+
+                            <th>QTY</th>
+
+                            <th>AMOUNT</th>
+
+                            <th>DATE</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="salesTable">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+                <br><br>
+
+        <!-- ANALYTICS -->
+
+        <section
+            class="analytics-section"
+            id="analytics">
+
+            <div class="analytics-header">
+
+                <div>
+
+                    <span>
+                        ANALYTICS
+                    </span>
+
+                    <h2>
+                        Business Performance
+                    </h2>
+
+                    <p>
+                        A quick overview of your store performance.
+                    </p>
+
+                </div>
+
+                <!-- <div class="analytics-icon">
+                    📈
+                </div> -->
+
+            </div>
+
+
+            <div class="analytics-grid">
+
+
+                <div class="analytics-card">
+
+                    <div class="analytics-card-icon">
+                        💰
+                    </div>
+
+                    <span>
+                        Revenue
+                    </span>
+
+                    <h3 id="analyticsRevenue">
+                        Rs. 0
+                    </h3>
+
+                </div>
+
+
+                <div class="analytics-card">
+
+                    <div class="analytics-card-icon">
+                        📦
+                    </div>
+
+                    <span>
+                        Products
+                    </span>
+
+                    <h3 id="analyticsProducts">
+                        0
+                    </h3>
+
+                </div>
+
+
+                <div class="analytics-card">
+
+                    <div class="analytics-card-icon">
+                        🧮
+                    </div>
+
+                    <span>
+                        Units Sold
+                    </span>
+
+                    <h3 id="analyticsUnits">
+                        0
+                    </h3>
+
+                </div>
+
+
+                <div class="analytics-card">
+
+                    <div class="analytics-card-icon">
+                        🏆
+                    </div>
+
+                    <span>
+                        Best Sale
+                    </span>
+
+                    <h3 id="analyticsHighest">
+                        Rs. 0
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="performance-box">
+
+                <h3>
+                    Sales Performance
+                </h3>
+
+
+                <div class="performance-bar">
+
+                    <div id="performanceFill">
+                    </div>
+
+                </div>
+
+
+                <p id="performanceText">
+                    Add products to see your performance.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            © 2026 NovaStore · Developed by
+            <strong>
+                Anas Khan
+            </strong>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+
+<!-- SHOP MODAL -->
+
+<div
+    class="modal"
+    id="shopModal">
+
+    <div class="modal-box">
+
+        <button
+            class="close"
+            onclick="closeShopModal()">
+
+            ×
+
+        </button>
+
+        <h2>
+            Shop Settings
+        </h2>
+
+        <p>
+            Change your shop name
+        </p>
+
+        <input
+            type="text"
+            id="shopName"
+            placeholder="Enter shop name">
+
+        <button
+            class="primary-btn"
+            onclick="saveShopName()">
+
+            Save Changes
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- TOAST -->
+
+<div
+    id="toast"
+    class="toast">
+
+    Product added successfully!
+
+</div>
+
+
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
